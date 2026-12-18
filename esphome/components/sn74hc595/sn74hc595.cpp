@@ -31,6 +31,11 @@ void SN74HC595SPIComponent::setup() {
 }
 #endif
 
+void SN74HC595Component::write_bytes(std::span<uint8_t> bytes) {
+  this->output_bytes_ = bytes;
+  this->write_gpio();
+}
+
 void SN74HC595Component::dump_config() { ESP_LOGCONFIG(TAG, "SN74HC595:"); }
 
 void SN74HC595Component::digital_write_(uint16_t pin, bool value) {

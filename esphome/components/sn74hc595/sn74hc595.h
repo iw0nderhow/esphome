@@ -25,6 +25,7 @@ class SN74HC595Component : public Component {
   void set_oe_pin(GPIOPin *pin) { this->oe_pin_ = pin; }
   /// `output_bytes` holds one byte per register, a static array from code generation
   void set_output_bytes(std::span<uint8_t> output_bytes) { this->output_bytes_ = output_bytes; }
+  void write_bytes(std::span<uint8_t> bytes);
 
  protected:
   friend class SN74HC595GPIOPin;
